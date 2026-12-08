@@ -2,8 +2,8 @@ use anyhow::{Context as _, Result};
 use colored::Color;
 use polars_core::chunked_array::ops::SortMultipleOptions;
 use polars_core::prelude::DataFrame;
-use polars_io::prelude::CsvWriter;
 use polars_io::SerWriter;
+use polars_io::prelude::CsvWriter;
 use polars_lazy::frame::ScanArgsParquet;
 use polars_lazy::prelude::{LazyCsvReader, LazyFileListReader, LazyFrame};
 use polars_utils::pl_path::PlRefPath;
@@ -133,7 +133,11 @@ pub fn run_diff(
                 // new_index refers to the line number in the second file (0-indexed)
                 let line_num = change.new_index().unwrap() + 1;
                 let formatted = format!("+ {:<5} | {}", line_num, change.value());
-                write!(writer, "{}", colorize(&formatted, Color::Green, ctx.no_color))?;
+                write!(
+                    writer,
+                    "{}",
+                    colorize(&formatted, Color::Green, ctx.no_color)
+                )?;
             }
             ChangeTag::Equal => {
                 // Explicitly ignore matching lines

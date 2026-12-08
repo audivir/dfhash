@@ -1,5 +1,5 @@
-use dfhash::{run, Context};
 use anyhow::Result;
+use dfhash::{Context, run};
 use regex::Regex;
 use rstest::rstest;
 use std::fs;

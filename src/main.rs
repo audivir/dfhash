@@ -1,5 +1,5 @@
 use clap::Parser;
-use dfhash::{run, Context};
+use dfhash::{Context, run};
 use mimalloc::MiMalloc;
 use std::path::PathBuf;
 
