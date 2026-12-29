@@ -1,7 +1,8 @@
 # Changes here will be overwritten by Copier
-_commit: 5d84821
+_commit: 5970fc1
 _src_path: gh:audivir/copier-template
 description: A deterministic content hasher for tabular data files
+forge: github
 github_org: audivir
 project_name: dfhash
 project_slug: dfhash
